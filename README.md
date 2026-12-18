@@ -6,13 +6,15 @@ I recorded extracellular activity in the ventral tegmental area (VTA) and substa
 
 [Open the analysis notebook](notebooks/DA%20neurons%20identification%20-%20curated_data_2025.ipynb) · [Single-unit data](data/data_neurons.csv)
 
-![Peak-to-peak duration and firing rate by apomorphine response. Rings mark references flagged during curation.](figures/waveform.png)
+![Peak-to-peak duration versus peak–trough ratio. Colors show UMAP and K-means clusters. Black crosses mark inhibited units and black squares mark units without inhibition.](figures/waveform.png)
+
+*Adapted from Figure 3A of our SAN 2024 poster, Temporal Dynamics of Dopaminergic Neurons During Self-Paced Actions. Colors show the UMAP and K-means groups in the current dataset. Crosses mark units inhibited by apomorphine and squares mark those without inhibition.*
 
 ## What I found
 
 Of the 548 units in the table, 457 passed the quality checks. I used 11 measures of spike timing, waveform shape and spectral power to group them.
 
-In the UMAP projection, agglomerative clustering placed **10 of the 12 inhibited units** in the same group. That group contained 125 units. Of the 125, only those 10 had a binary reference. When I set aside the units flagged during curation, three of the four remaining inhibited units still fell in that group.
+**10 of the 12 inhibited units** fall in Cluster 1 (green). Seven of them were flagged during curation. The other 119 units in that cluster have no binary reference, so I left their identity open.
 
 All 17 units in the binary comparison came from VTA (12 inhibited and 5 without inhibition). One rat accounted for 13 of them. I would need recordings from more animals to tell whether this pattern generalizes, especially to SNc.
 
@@ -20,9 +22,9 @@ All 17 units in the binary comparison came from VTA (12 inhibited and 5 without 
 
 ![PCA, t-SNE and UMAP crossed with K-means, agglomerative clustering and DBSCAN. Gray points represent noise.](figures/clusters.png)
 
-Each fit uses three dimensions. The panels show two. Colors identify clusters within each panel. Gray points show units DBSCAN left unassigned.
+Each fit uses three dimensions. The panels show two. The UMAP and K-means panel uses the same colors as the waveform plot above. Other panels use their own labels. Gray points show units DBSCAN left unassigned.
 
-The original parameter search used the response codes. I treat the comparison as exploratory and leave the identity of untested units open. The notebook includes the curation steps, counts by animal and a check of how the DBSCAN radius affects the UMAP result.
+The original parameter search used the response codes. I therefore treat the comparison as exploratory. The notebook includes the curation steps, counts by animal and a check of how the DBSCAN radius affects the UMAP result.
 
 ## Run the notebook
 
