@@ -2,7 +2,7 @@
 
 Do units inhibited by apomorphine cluster together based on their firing patterns and spike waveforms?
 
-I recorded extracellular activity in the ventral tegmental area (VTA) and substantia nigra pars compacta (SNc) of six rats. After spike sorting and manual curation in Phy, I used Python to compare the units with a known response to apomorphine against the rest of the recordings.
+I recorded extracellular activity in the ventral tegmental area (VTA) and substantia nigra pars compacta (SNc) of six rats. After spike sorting and manual curation in Phy, I used Python to compare the units with a recorded response to apomorphine against the rest of the recordings.
 
 [Open the analysis notebook](notebooks/DA%20neurons%20identification%20-%20curated_data_2025.ipynb) · [Single-unit data](data/data_neurons.csv)
 
@@ -14,17 +14,19 @@ I recorded extracellular activity in the ventral tegmental area (VTA) and substa
 
 Of the 548 units in the table, 457 passed the quality checks. I used 11 measures of spike timing, waveform shape and spectral power to group them.
 
-**10 of the 12 inhibited units** fall in Cluster 1 (green). Seven of them were flagged during curation. The other 119 units in that cluster have no binary reference, so I left their identity open.
+Cluster 1 (green) contains **10 of the 12 units labeled as inhibited** and none of the five units without inhibition. Of the 129 units in this cluster, 118 have an unknown response and one showed increased activity.
 
-All 17 units in the binary comparison came from VTA (12 inhibited and 5 without inhibition). One rat accounted for 13 of them. I would need recordings from more animals to tell whether this pattern generalizes, especially to SNc.
+I could not confirm whether I reviewed all nine references flagged during curation. Excluding them leaves three of four inhibited units in Cluster 1. All four came from the same rat. The binary references cover only the VTA, so the results tell us little about the SNc.
 
 ## Comparing the methods
 
 ![PCA, t-SNE and UMAP crossed with K-means, agglomerative clustering and DBSCAN. Gray points represent noise.](figures/clusters.png)
 
-Each fit uses three dimensions. The panels show two. The UMAP and K-means panel uses the same colors as the waveform plot above. Other panels use their own labels. Gray points show units DBSCAN left unassigned.
+I fitted each method in three dimensions. The panels show two. Gray points represent DBSCAN noise.
 
-The original parameter search used the response codes. I therefore treat the comparison as exploratory. The notebook includes the curation steps, counts by animal and a check of how the DBSCAN radius affects the UMAP result.
+[UMAP with K-means](figures/umap.png) ranked first using the 2025 scoring rule, which combines silhouette and Calinski–Harabasz with agreement with the response codes (ARI and AMI). The notebook also reports Davies–Bouldin and Dunn. With the flagged references excluded, PCA with K-means ranks slightly higher.
+
+I then chose the cluster containing the most inhibited units. Because the same responses informed both decisions, I treat this group as a candidate for further study. The counts describe these recordings and cannot establish predictive accuracy.
 
 ## Run the notebook
 
